@@ -7,7 +7,7 @@ import java.time.LocalTime
 
 interface ReservationRepository : JpaRepository<Reservation, Long>{
     fun
-    existsByTerrain_IdAndDateReservationAndHeureDebutLessThanAndHeureFinGreaterThan(
+    existsByTerrainIdAndDateReservationAndHeureDebutLessThanAndHeureFinGreaterThan(
         terrainId: Long,
         dateReservation: LocalDate,
         heureDebut: LocalTime,

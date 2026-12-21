@@ -5,6 +5,8 @@ import com.devoam27.footbook.service.ReservationService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
+import java.time.LocalDate
+import java.time.LocalTime
 
 @RestController
 @RequestMapping("/api/reservations")
@@ -38,5 +40,23 @@ class ReservationController(private val service: ReservationService) {
     fun delete(@PathVariable id: Long): ResponseEntity<Void> {
         service.delete(id)
         return ResponseEntity.noContent().build()
+    }
+
+    @GetMapping("/disponibilite")
+    fun isDisponible(
+        @RequestParam terrainId: Long,
+        @RequestParam dateReservation: LocalDate,
+        @RequestParam heureDebut: LocalTime,
+        @RequestParam heureFin: LocalTime
+    ): ResponseEntity<Boolean> {
+
+        return ResponseEntity.ok(
+            service.isDisponible(
+                terrainId,
+                dateReservation,
+                heureDebut,
+                heureFin
+            )
+        )
     }
 }

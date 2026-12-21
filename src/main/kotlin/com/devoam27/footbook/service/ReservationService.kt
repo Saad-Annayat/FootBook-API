@@ -5,6 +5,8 @@ import com.devoam27.footbook.repository.ReservationRepository
 import com.devoam27.footbook.repository.TerrainRepository
 import com.devoam27.footbook.repository.UserRepository
 import org.springframework.stereotype.Service
+import java.time.LocalDate
+import java.time.LocalTime
 
 @Service
 class ReservationService(
@@ -54,5 +56,31 @@ class ReservationService(
 
     fun delete(id: Long) {
         reservationRepository.deleteById(id)
+    }
+
+    fun isDisponible(
+        terrainId: Long,
+        dateReservation: LocalDate,
+        heureDebut: LocalTime,
+        heureFin: LocalTime
+    ): Boolean {
+
+        if (!terrainRepository.existsById(terrainId)) {
+            throw RuntimeException("Terrain not found")
+        }
+
+        if (!heureDebut.isBefore(heureFin)) {
+            throw RuntimeException("Invalid time")
+        }
+
+        val existe = reservationRepository
+            .existsByTerrainIdAndDateReservationAndHeureDebutLessThanAndHeureFinGreaterThan(
+                terrainId,
+                dateReservation,
+                heureFin,
+                heureDebut
+            )
+
+        return !existe
     }
 }
