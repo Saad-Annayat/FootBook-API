@@ -10,7 +10,7 @@ import java.time.LocalDateTime
 class Reservation(
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue( GenerationType.IDENTITY)
     var id: Long? = null,
 
     var dateReservation: LocalDate = LocalDate.now(),

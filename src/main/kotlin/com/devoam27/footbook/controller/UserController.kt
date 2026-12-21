@@ -1,6 +1,7 @@
 package com.devoam27.footbook.controller
 
 import com.devoam27.footbook.entity.User
+import com.devoam27.footbook.repository.UserRepository
 import com.devoam27.footbook.service.UserService
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity

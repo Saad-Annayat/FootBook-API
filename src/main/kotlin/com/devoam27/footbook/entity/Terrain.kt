@@ -6,7 +6,7 @@ import jakarta.persistence.*
 @Table(name = "terrains")
 class Terrain(
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue( GenerationType.IDENTITY)
     var id: Long? = null,
 
     var nom: String = "",

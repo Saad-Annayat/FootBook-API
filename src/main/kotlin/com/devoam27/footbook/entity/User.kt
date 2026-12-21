@@ -7,7 +7,7 @@ import jakarta.persistence.*
 class User(
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue( GenerationType.IDENTITY)
     var id: Long? = null,
 
     var nom: String = "",
