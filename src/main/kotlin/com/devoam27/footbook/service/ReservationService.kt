@@ -65,9 +65,7 @@ class ReservationService(
         heureFin: LocalTime
     ): String {
 
-        if (!terrainRepository.existsById(terrainId)) {
-            throw RuntimeException("Terrain not found")
-        }
+        if (!terrainRepository.existsById(terrainId))  throw RuntimeException("Terrain not found")
 
         if (!heureDebut.isBefore(heureFin)) {
             throw RuntimeException("Invalid time")
