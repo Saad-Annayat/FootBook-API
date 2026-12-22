@@ -26,11 +26,11 @@ class ReservationService(
 
     fun create(reservation: Reservation): Reservation {
 
-        val userId = reservation.user?.id
-            ?: throw RuntimeException("User ID obligatoire")
+        val userId = reservation.user?.id ?:
+        throw RuntimeException("User ID obligatoire")
 
-        val terrainId = reservation.terrain?.id
-            ?: throw RuntimeException("Terrain ID obligatoire")
+        val terrainId = reservation.terrain?.id ?:
+        throw RuntimeException("Terrain ID obligatoire")
 
         val user = userRepository.findById(userId)
             .orElseThrow { RuntimeException("User not found") }
@@ -63,7 +63,7 @@ class ReservationService(
         dateReservation: LocalDate,
         heureDebut: LocalTime,
         heureFin: LocalTime
-    ): Boolean {
+    ): String {
 
         if (!terrainRepository.existsById(terrainId)) {
             throw RuntimeException("Terrain not found")
@@ -81,6 +81,10 @@ class ReservationService(
                 heureDebut
             )
 
-        return !existe
+        return if(existe){
+            "Réservation déjà existante"
+        }else{
+            "Réservation disponible"
+        }
     }
 }
