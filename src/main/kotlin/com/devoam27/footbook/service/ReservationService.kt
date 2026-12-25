@@ -26,17 +26,33 @@ class ReservationService(
 
     fun create(reservation: Reservation): Reservation {
 
-        val userId = reservation.user?.id ?:
-        throw RuntimeException("User ID obligatoire")
+        val userId = reservation.user?.id
+            ?: throw RuntimeException("User ID obligatoire")
 
-        val terrainId = reservation.terrain?.id ?:
-        throw RuntimeException("Terrain ID obligatoire")
+        val terrainId = reservation.terrain?.id
+            ?: throw RuntimeException("Terrain ID obligatoire")
 
         val user = userRepository.findById(userId)
             .orElseThrow { RuntimeException("User not found") }
 
         val terrain = terrainRepository.findById(terrainId)
             .orElseThrow { RuntimeException("Terrain not found") }
+
+        if (!reservation.heureDebut.isBefore(reservation.heureFin)) {
+            throw RuntimeException("Date invalide")
+        }
+
+        val existe = reservationRepository
+            .existsByTerrainIdAndDateReservationAndHeureDebutLessThanAndHeureFinGreaterThan(
+                terrainId,
+                reservation.dateReservation,
+                reservation.heureFin,
+                reservation.heureDebut
+            )
+
+        if (existe) {
+            throw RuntimeException("Réservation déjà existante")
+        }
 
         reservation.user = user
         reservation.terrain = terrain
@@ -57,32 +73,4 @@ class ReservationService(
     fun delete(id: Long) {
         reservationRepository.deleteById(id)
     }
-
-    fun isDisponible(
-        terrainId: Long,
-        dateReservation: LocalDate,
-        heureDebut: LocalTime,
-        heureFin: LocalTime
-    ): String {
-
-        if (!terrainRepository.existsById(terrainId))  throw RuntimeException("Terrain not found")
-
-        if (!heureDebut.isBefore(heureFin)) {
-            throw RuntimeException("Invalid time")
-        }
-
-        val existe = reservationRepository
-            .existsByTerrainIdAndDateReservationAndHeureDebutLessThanAndHeureFinGreaterThan(
-                terrainId,
-                dateReservation,
-                heureFin,
-                heureDebut
-            )
-
-        return if(existe){
-            "Réservation déjà existante"
-        }else{
-            "Réservation disponible"
-        }
     }
-}

@@ -48,7 +48,7 @@ class ReservationController(private val service: ReservationService) {
         @RequestParam dateReservation: LocalDate,
         @RequestParam heureDebut: LocalTime,
         @RequestParam heureFin: LocalTime
-    ): ResponseEntity<Boolean> {
+    ): ResponseEntity<String> {
 
         return ResponseEntity.ok(
             service.isDisponible(
